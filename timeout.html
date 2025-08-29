@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>JAY SIYA RAM</h1>
+    <button style="width: 100px; height: 20px;">STOP</button>
+    
+</body>
+<Script>
+    const h1 = document.querySelector('h1');
+    const start = function(){
+        h1.innerHTML = "OM NAMAH SHIVAY";
+    } 
+    const change = setTimeout(start ,2000);
+    const stop = function(){
+        const btn = document.querySelector('button');
+    }
+    const stopbtn = document.querySelector('button');
+    stopbtn.addEventListener('click',function(){
+        clearTimeout(stopbtn);
+        h1.innerHTML = "JAY SIYA RAM ";
+    });
+</Script>
+</html>

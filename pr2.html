@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: #dadada;">
+    <ul class="langbuage" style="font-style: oblique; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">
+        <li> JavaScript</li>
+    </ul>
+    
+</body>
+<script>
+    // function addLanguage(langName){
+    //     const li =document.createElement('li');
+    //     li.innerHTML=`${langName}`;
+    //     document.querySelector('.langbuage').appendChild(li)
+    // }
+    // addLanguage("Python")
+    // addLanguage("Java")
+    // addLanguage("Rubi")
+    // addLanguage("Scala")
+
+    function addLanguage(langName){
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName));
+        document.querySelector('.langbuage').appendChild(li)
+    }
+    addLanguage("Python")
+    addLanguage("Java")
+    addLanguage("Rubi")
+    addLanguage("Scala")
+
+    const secondlang = document.querySelector("li:nth-child(2)")
+    const newel = document.createElement('li')
+    newel.textContent = "R"
+    secondlang.replaceWith(newel);
+
+</script>
+</html>

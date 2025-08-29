@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .Grid
+        {
+            display: flex;
+            align-items:center;
+            justify-content: center;
+
+        }
+        .button
+        {
+            height: 40px;
+            width: 40px;
+            border: 1px solid black;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1> <center>Color Changer</center></h1>
+    <div class="Grid">
+    <span class="button" id="Black" style="background-color: black;"></span>
+    <span class="button" id="Red" style="background-color: red;"></span>
+    <span class="button" id="Yellow" style="background-color: yellow;"></span>
+    <span class="button" id="Green" style="background-color: green;"></span>
+    </div>
+  
+    
+</body>
+<script>
+    const body = document.querySelector('body');
+    const text = document.querySelector('h1');
+    const buttons = document.querySelectorAll('.button');
+    buttons.forEach(function(button){
+        // console.log(buttons);
+        button.addEventListener('click',function(e){
+            if(e.target.id === 'Black') {
+                body.style.backgroundColor=e.target.id;
+                text.style.color=e.target.id;
+            }
+            if(e.target.id === 'Red') {
+                body.style.backgroundColor=e.target.id;
+                text.style.color=e.target.id;
+            }
+            if(e.target.id === 'Yellow') {
+                body.style.backgroundColor=e.target.id;
+                text.style.color=e.target.id;
+            }
+            if(e.target.id === 'Green') {
+                body.style.backgroundColor=e.target.id;
+                text.style.color='e.target.id';
+            }
+        })
+    })
+</script>
+</html>

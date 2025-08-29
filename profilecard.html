@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Font Awesome link in head -->
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <style>
+      /* Globals */
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: #f4f4f4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+      }
+
+      .profile-card {
+        background: #fff;
+        width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      /* Top banner background */
+      .profile-card::before {
+        content: "";
+        background: #4070f4;
+        height: 100px;
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 20px 20px 0 0;
+        z-index: -1;
+      }
+
+      /* Profile image container */
+      #profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        object-fit: cover;
+        margin-top: -60px;
+      }
+
+      /* Name and bio */
+      #profileName {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 10px 0 5px;
+      }
+      #profileBio {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      /* Social links */
+      #social-links {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        margin-bottom: 20px;
+      }
+      #social-links li {
+        width: 34px;
+        height: 34px;
+        background: #4070f4;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 8px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background 0.3s;
+
+      }
+      #social-links a {
+        color: inherit;        /* Inherit the parent (white) color */
+        text-decoration: none; /* Remove underline */
+        display: flex;         /* Keep icon centered in circle */
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+      /* Buttons row */
+      .button {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .button button {
+        padding: 8px 25px;
+        border: none;
+        border-radius: 20px;
+        background: #4070f4;
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .button button:hover {
+        background: #6dc4de;
+      }
+
+      /* Stats row */
+      #profile-stats {
+        display: flex;
+        justify-content: space-around;
+        list-style: none;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+      }
+      #profile-stats li {
+        font-size: 14px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-card">
+      <img
+        src="https://via.placeholder.com/120"
+        alt="Profile Image"
+        id="profile-image"
+      />
+
+      <p id="profileName">John Doe</p>
+      <p id="profileBio">Web Developer | Designer</p>
+
+      <ul id="social-links">
+        <li id="instagram"><a href="#" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li id="twitter"><a href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
+        <li id="linkedin"><a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+        <li id="github"><a href="#" target="_blank"><i class="fab fa-github"></i></a></li>
+      </ul>
+
+      <div class="button">
+        <button id="Like">Like</button>
+        <button id="Message">Message</button>
+      </div>
+
+      <ul id="profile-stats">
+        <li id="followers">Followers<br /><span>10k</span></li>
+        <li id="following">Following<br /><span>500</span></li>
+        <li id="repos">Repos<br /><span>45</span></li>
+        <li id="gists">Gists<br /><span>12</span></li>
+      </ul>
+    </div>
+
+    <script>
+      let profileimage = document.getElementById("profile-image");
+      let profileName = document.getElementById("profileName");
+      let profileBio = document.getElementById("profileBio");
+      let followers = document.getElementById("followers");
+      let following = document.getElementById("following");
+      let repos = document.getElementById("repos");
+      let gists = document.getElementById("gists");
+      let linkedin = document.getElementById("linkedin");
+      let github = document.getElementById("github");
+      let twitter = document.getElementById("twitter");
+
+      const requestedUrl = "https://api.github.com/users/sagartiwari001";
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", requestedUrl);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          const data = JSON.parse(this.responseText);
+          profileimage.src = data.avatar_url;
+          profileName.textContent = data.name;
+          profileBio.textContent = data.bio;
+          linkedin.src = data.blog;
+          github.src = data.url;
+          twitter.src = data.twitter_username;
+          followers.querySelector("span").textContent = data.followers;
+          following.querySelector("span").textContent = data.following;
+          repos.querySelector("span").textContent = data.public_repos;
+          gists.querySelector("span").textContent = data.public_gists;
+        }
+      };
+      xhr.send();
+    </script>
+  </body>
+</html>
